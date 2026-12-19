@@ -1,8 +1,7 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 import rawOrder from "../data/order.json";
 
 export type ItemStatus = "matched" | "pending";
-
 export type OrderItem = {
   id: number;
   clientName: string;
@@ -15,7 +14,6 @@ export type OrderItem = {
   shippingEta: string | null;
   status: ItemStatus;
 };
-
 export type Order = {
   number: string;
   paymentStatus: "unpaid";
@@ -78,7 +76,12 @@ const orderSchema = z.object({
 });
 
 export const order: Order = orderSchema.parse(rawOrder);
-
+export const pendingCount = order.items.filter(
+  (item) => item.status === "pending",
+).length;
+export const matchedCount = order.items.filter(
+  (item) => item.status === "matched",
+).length;
 export const formatRubles = (kopecks: number | null) =>
   kopecks === null
     ? "—"

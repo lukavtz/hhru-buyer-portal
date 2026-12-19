@@ -1,4 +1,4 @@
-import {
+﻿import {
   Bell,
   ChevronDown,
   Download,
@@ -14,7 +14,13 @@ import {
 } from "lucide-react";
 import { order, formatRubles } from "./domain/order";
 import styles from "./App.module.css";
-import { navigation } from "./data/ui";
+import {
+  activityEvents,
+  navigation,
+  routeSteps,
+  statusCopy,
+  uiCopy,
+} from "./data/ui";
 
 const icons = {
   cart: ShoppingCart,
@@ -51,7 +57,7 @@ function Route() {
   return (
     <section className={styles.panel} aria-labelledby="route-title">
       <div className={styles.panelHead}>
-        <h2 id="route-title">Маршрут заявки</h2>
+        <h2 id="route-title">{uiCopy.routeTitle}</h2>
         <button
           className={styles.iconButton}
           aria-label="Открыть меню маршрута"
@@ -61,42 +67,20 @@ function Route() {
       </div>
       <div className={styles.route}>
         <div className={styles.routeLine} />
-        <div className={styles.routeStep}>
-          <span className={styles.routeNode}>✓</span>
-          <strong>Заявка</strong>
-          <small>
-            Получена
-            <br />
-            Сегодня, 10:24
-          </small>
-        </div>
-        <div className={styles.routeStep}>
-          <span className={styles.routeNode}>✓</span>
-          <strong>Подбор поставщиков</strong>
-          <small>
-            Завершён
-            <br />
-            Сегодня, 11:03
-          </small>
-        </div>
-        <div className={styles.routeStep}>
-          <span className={styles.routeNode}>✓</span>
-          <strong>Предложение</strong>
-          <small>
-            9 из 10 позиций
-            <br />
-            готовы
-          </small>
-        </div>
-        <div className={`${styles.routeStep} ${styles.routePending}`}>
-          <span className={styles.routeNode}>!</span>
-          <strong>Нужно решение</strong>
-          <small>
-            1 позиция ожидает
-            <br />
-            подбора
-          </small>
-        </div>
+        {routeSteps.map((step) => (
+          <div
+            key={step.title}
+            className={`${styles.routeStep} ${step.pending ? styles.routePending : ""}`}
+          >
+            <span className={styles.routeNode}>{step.pending ? "!" : "✓"}</span>
+            <strong>{step.title}</strong>
+            <small>
+              {step.lines[0]}
+              <br />
+              {step.lines[1]}
+            </small>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -110,8 +94,10 @@ function PositionsTable() {
     >
       <div className={styles.panelHead}>
         <div>
-          <h2 id="positions-title">Позиции заявки</h2>
-          <span className={styles.muted}>10 позиций · 9 подобраны</span>
+          <h2 id="positions-title">{uiCopy.positionsTitle}</h2>
+          <span className={styles.muted}>
+            {order.totalCount} позиций · {order.processedCount} подобраны
+          </span>
         </div>
         <div className={styles.tableTools}>
           <button className={styles.secondaryButton}>
@@ -147,7 +133,7 @@ function PositionsTable() {
                 <td>
                   {item.supplierName ?? (
                     <span className={styles.pendingText}>
-                      Предложение подбирается
+                      {statusCopy.pendingSupplier}
                     </span>
                   )}
                 </td>
@@ -163,8 +149,8 @@ function PositionsTable() {
                   >
                     <i />
                     {item.status === "pending"
-                      ? "Требует решения"
-                      : "Подобрано"}
+                      ? statusCopy.pending
+                      : statusCopy.matched}
                   </span>
                 </td>
               </tr>
@@ -181,7 +167,7 @@ function InvoicePanel() {
     <aside className={styles.aside}>
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <h2>Счёт</h2>
+          <h2>{uiCopy.invoiceTitle}</h2>
           <FileText size={17} />
         </div>
         <strong className={styles.invoiceNumber}>{order.invoice.number}</strong>
@@ -199,7 +185,7 @@ function InvoicePanel() {
       </section>
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <h2>Данные покупателя</h2>
+          <h2>{uiCopy.buyerTitle}</h2>
           <Users size={17} />
         </div>
         <dl className={styles.details}>
@@ -225,22 +211,16 @@ function InvoicePanel() {
       </section>
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <h2>Журнал действий</h2>
+          <h2>{uiCopy.activityTitle}</h2>
           <Bell size={17} />
         </div>
         <ol className={styles.timeline}>
-          <li>
-            <b>Заявка создана</b>
-            <span>Сегодня, 10:24</span>
-          </li>
-          <li>
-            <b>Поставщики подобраны</b>
-            <span>Сегодня, 11:03</span>
-          </li>
-          <li>
-            <b>Предложение готово частично</b>
-            <span>Сегодня, 11:26</span>
-          </li>
+          {activityEvents.map(([title, time]) => (
+            <li key={title}>
+              <b>{title}</b>
+              <span>{time}</span>
+            </li>
+          ))}
         </ol>
       </section>
     </aside>
@@ -289,10 +269,7 @@ export function App() {
           </div>
           <label className={styles.search}>
             <Search size={16} />
-            <input
-              placeholder="Поиск по заявкам, позициям, поставщикам"
-              aria-label="Поиск"
-            />
+            <input placeholder={uiCopy.searchPlaceholder} aria-label="Поиск" />
           </label>
           <button className={styles.iconButton} aria-label="Уведомления">
             <Bell size={18} />
@@ -302,7 +279,9 @@ export function App() {
         <div className={styles.content}>
           <div className={styles.pageTitle}>
             <div>
-              <h1>Заявка на закупку № {order.number}</h1>
+              <h1>
+                {uiCopy.orderTitle} № {order.number}
+              </h1>
               <p>
                 Создана сегодня, 10:24 <span>·</span> Обновлена сегодня, 11:26
               </p>
@@ -324,7 +303,7 @@ export function App() {
             />
             <Metric
               label="Статус оплаты"
-              value="Не оплачено"
+              value={statusCopy.unpaid}
               detail="счёт доступен"
             />
             <Metric
