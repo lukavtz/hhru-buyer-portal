@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap");
+:root {
+  font-family: "Golos Text", system-ui, sans-serif;
+  line-height: 1.45;
+  font-weight: 400;
+  color-scheme: light;
+  --canvas: #e9eaec;
+  --ink: #17202b;
+  --muted: #7b8490;
+  --blue: #2267b1;
+  --border: #e4e6e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--canvas);
+}
+body {
+  padding: 28px;
+}
+button,
+a,
+input {
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #9dc4ef;
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  body {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
