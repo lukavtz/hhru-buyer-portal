@@ -1,4 +1,4 @@
-﻿import { z } from "zod";
+import { z } from "zod";
 import rawOrder from "../data/order.json";
 
 export type ItemStatus = "matched" | "pending";
