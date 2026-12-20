@@ -100,33 +100,17 @@ src/
 
 ## Публикация
 
-Прототип собирается в статику. Workflow `.github/workflows/deploy.yml` запускается на каждый push в `main`: проверяет код, собирает `dist` и публикует его в GitHub Pages.
-
-После первого запуска workflow в **Settings → Pages** выбрать источник **GitHub Actions**. Демо будет доступно по адресу:
+Прототип опубликован на GitHub Pages:
 
 `https://lukavtz.github.io/hhru-buyer-portal/`
 
-**GitHub Pages**
+Workflow `.github/workflows/deploy.yml` запускается на каждый push в `main`: устанавливает зависимости, выполняет typecheck, lint, test и build, затем публикует `dist` через GitHub Pages Actions. Для ручного запуска доступен `workflow_dispatch`.
 
-1. В настройках репозитория выбрать **Pages → GitHub Actions**.
-2. Запушить ветку `main`.
-3. Workflow установит зависимости, запустит typecheck, lint, test, build и опубликует `dist`.
-4. Открыть HTTPS-ссылку из job `Deploy to GitHub Pages`.
+Настройка для этого репозитория уже выполнена: **Settings → Pages → Source: GitHub Actions**. В `vite.config.ts` задан production base `/hhru-buyer-portal/`, поэтому ассеты и PDF корректно работают в подкаталоге.
 
-**Vercel**
+Репозиторий с исходным кодом:
 
-1. Запушить репозиторий на GitHub.
-2. Импортировать репозиторий в Vercel.
-3. Framework preset — Vite; build command — `npm run build`; output directory — `dist`.
-4. Получить HTTPS-ссылку без авторизации.
-
-**GitHub Pages** (если нужен подкаталог)
-
-1. В `vite.config.ts` задать `base: "/<repo>/"`.
-2. `npm run build`.
-3. Опубликовать содержимое `dist` в ветке `gh-pages` через GitHub Actions или `gh-pages`.
-
-Ссылки на демо и репозиторий добавляются в форму сдачи отдельно.
+`https://github.com/lukavtz/hhru-buyer-portal`
 
 ## Будущий бэкенд
 
